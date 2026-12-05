@@ -1,8 +1,11 @@
 # SteamSync
 
-A one-way backup app for your Steam library (and any folder) to a NAS.
+<img src="docs/images/icon.png" width="96" align="right" alt="SteamSync icon">
 
-**Your PC is the master. The NAS is a mirror that SteamSync never deletes from.**
+SteamSync is **a one-way backup app for your Steam library** (and any folder) to a NAS. Your PC is the master; the NAS is a mirror that SteamSync never deletes from.
+
+**[Website](https://axialforge.github.io/steamsync/)** · **[Download the latest version](https://github.com/AxialForge/steamsync/releases/latest)** · [Releases](https://github.com/AxialForge/steamsync/releases)
+
 When Steam installs or updates a game, SteamSync copies the changes to the NAS.
 If you delete a game locally, the NAS copy stays put — deletions on the NAS are
 always your decision, made by you, never by this app.
