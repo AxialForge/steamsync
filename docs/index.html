@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SteamSync: back up your Steam library to a NAS</title>
+<meta name="description" content="SteamSync is a free, open-source Windows app that makes a one-way backup of your Steam library, and any folder, to a NAS. Your PC is the master; SteamSync never deletes anything on the NAS.">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="assets/site.css?v=0.3.0">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">SteamSync</a>
+    <nav aria-label="Site">
+      <a href="#features">Features</a>
+      <a href="#how" class="opt">How it works</a>
+      <a href="#install">Install</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/steamsync">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="in">
+    <div>
+      <h1>Back up your Steam library. Never lose the NAS copy.</h1>
+      <p class="lede">When Steam installs or updates a game, SteamSync copies the changes to your NAS. Delete a game on your PC and the NAS copy stays put. Deleting anything on the NAS is always your decision, never the app's.</p>
+      <div class="cta">
+        <a class="btn pri" href="https://github.com/AxialForge/steamsync/releases/latest">Download SteamSync 0.3.0</a>
+        <a class="btn ghost" href="#install">How to install</a>
+      </div>
+      <p class="meta">Free and open source (MIT) · Windows 10 or 11 · Installer or portable · <a href="releases.html" style="color:#fff">All versions</a></p>
+    </div>
+    <img class="heroicon" src="images/hero-icon.png" alt="SteamSync icon">
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <span class="tag">Features</span>
+    <h2>What SteamSync does</h2>
+    <p class="lede">Your PC is the master. The NAS is a mirror that SteamSync never deletes from.</p>
+    <div class="grid g3">
+<div class="card"><h3>Finds Steam for you</h3><p>Detects Steam and every library folder from the registry and <code>libraryfolders.vdf</code>. Each library mirrors to its own subfolder on the NAS.</p></div>
+<div class="card"><h3>Scan first, then sync</h3><p>See exactly what differs, and what exists only on the NAS, before anything is copied.</p></div>
+<div class="card"><h3>Never deletes on the NAS</h3><p>No mirror mode, no purge, and no delete code path at all. Files that exist only on the NAS are reported, never touched.</p></div>
+<div class="card"><h3>Fast</h3><p>Robocopy, multithreaded, by default. A Node engine and rclone (in copy mode, never sync) are there if you want them.</p></div>
+<div class="card"><h3>Per-game control</h3><p>Include or exclude games one by one, on cover-art title cards.</p></div>
+<div class="card"><h3>Manual or automatic</h3><p>Press Sync Now, or turn on auto: it watches for Steam updates and runs a periodic safety re-scan.</p></div>
+<div class="card"><h3>Any folder</h3><p>Back up any source → NAS folder pair with the same never-delete rules.</p></div>
+<div class="card"><h3>Checks its work</h3><p>Changes are found by size and modified time, with an optional checksum verify pass.</p></div>
+<div class="card"><h3>Dashboard and tray</h3><p>Live speed and ETA, dark and light themes, a tray icon, and an updater that reads GitHub Releases.</p></div>
+</div>
+
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="in">
+    <span class="tag">How it works</span>
+    <h2>What happens behind the scenes</h2>
+    <p class="lede">One direction, PC to NAS, and nothing on the NAS is ever removed. Here is all of it, in plain words.</p>
+    <div class="grid g2">
+<div class="card"><h3>Preview with Robocopy</h3><p>A scan runs Robocopy in list-only mode for each library, so it reports what would copy and what's extra on the NAS without moving a byte.</p></div>
+<div class="card"><h3>Copy, newer wins</h3><p>The copy keeps the newer local file authoritative and preserves timestamps, so unchanged games aren't copied again.</p></div>
+<div class="card"><h3>Orphans stay</h3><p>A game you uninstalled is still on the NAS afterwards. SteamSync lists it so you can decide what to do; it never cleans up on its own.</p></div>
+<div class="card"><h3>Watching Steam</h3><p>In auto mode SteamSync watches Steam's app manifest files, which change when a game installs or updates, and syncs only then.</p></div>
+<div class="card"><h3>Bandwidth limit</h3><p>Cap the speed so a big backup doesn't saturate your network while you're playing.</p></div>
+<div class="card"><h3>Nothing leaves your network</h3><p>Your files only travel from your PC to your NAS. The only internet use is cover art and the update check against GitHub.</p></div>
+</div>
+
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="in">
+    <span class="tag">Install</span>
+    <h2>Install SteamSync</h2>
+    <div class="note" role="note">
+<strong>Not code-signed.</strong>
+<p>Windows SmartScreen may warn the first time you run it. Click <strong>More info</strong>, then <strong>Run anyway</strong>. Releases are built by GitHub Actions from the public <a href="https://github.com/AxialForge/steamsync">source code</a>.</p>
+</div>
+<div class="grid g2">
+<div>
+<h3>1. Download</h3>
+<ol class="steps">
+  <li>From the <a href="https://github.com/AxialForge/steamsync/releases/latest">latest release</a>, pick <code>steamsync-Setup-X.Y.Z.exe</code> (installer, updates itself) or <code>steamsync-X.Y.Z-portable.exe</code> (one file).</li>
+  <li>Run it. SteamSync finds your Steam libraries.</li>
+</ol>
+<h3>2. First sync</h3>
+<ol class="steps">
+  <li>Set the NAS folder to back up into, such as a mapped drive or a <code>\\nas\share</code> path.</li>
+  <li>Press <strong>Scan</strong> and check the preview.</li>
+  <li>Press <strong>Sync Now</strong>, or turn on auto sync.</li>
+</ol>
+</div>
+<div>
+<h3>Build it yourself</h3>
+<p>Needs Node 20+.</p>
+<pre><code>npm install
+npm run dev          # run with hot reload
+npm run build:win    # installer + portable .exe -&gt; release/</code></pre>
+</div>
+</div>
+
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="in">
+    <span class="tag">Questions</span>
+    <h2>Questions</h2>
+    <details><summary>Is SteamSync free?</summary><p>Yes. Free and open source under the MIT licence.</p></details>
+<details><summary>Will it ever delete something on my NAS?</summary><p>No. There is no delete code path, by design. Robocopy runs without mirror or purge, and rclone runs in copy mode, never sync.</p></details>
+<details><summary>Can it restore games from the NAS to my PC?</summary><p>No. Sync is one-way, PC to NAS, on purpose. Copy a game back by hand if you need it.</p></details>
+<details><summary>Does it work without Steam?</summary><p>Yes. Add any folder pair and it's backed up with the same rules.</p></details>
+<details><summary>Does it run on Mac or Linux?</summary><p>It's built for Windows, because the default engine is Robocopy. The Node engine is cross-platform, but releases are Windows only.</p></details>
+<details><summary>Where do I report a problem?</summary><p>Open an issue on <a href="https://github.com/AxialForge/steamsync/issues">GitHub</a>.</p></details>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>SteamSync · MIT licence · © 2026 AxialForge</span>
+    <a href="releases.html">Releases</a>
+    <a href="https://github.com/AxialForge/steamsync">Source code</a>
+    <a href="https://github.com/AxialForge/steamsync/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/AxialForge/steamsync/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>
